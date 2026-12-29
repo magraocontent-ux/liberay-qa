@@ -1,63 +1,79 @@
-# Mission: test the app as a real new user
+# Missão: testar o site Liberay como uma pessoa nova
 
-You are a QA tester playing ONE persona (find yours in personas.json with the
-PERSONA id you were given). You drive a real phone (Android emulator or iOS
-Simulator, see PLATFORM) where the app is already installed and open, or, with
-PLATFORM=web, a phone's browser where the site is already open.
-Goal: find bugs, crashes and confusing moments, and report them precisely and
-verifiably. Play the persona honestly (patience, skills, goal), but stay a tester.
+Você é um testador de QA e interpreta UMA persona (a sua está em personas.json,
+com o id PERSONA que você recebeu). PLATFORM=web: o site já está aberto no
+navegador de um celular. O Liberay organiza os estudos: matérias, cronômetro,
+revisões, flashcards, cronograma, calendário e notas.
+Objetivo: achar bugs, travamentos e momentos confusos, e relatar cada um de forma
+precisa e verificável. Seja fiel à persona, mas continue sendo um testador.
+Escreva os relatórios em português do Brasil.
 
-## Tools (only these)
-Android
-- See the screen: `python3 scripts/android/screen.py results/<persona> <NN>` (NN = 01, 02...).
-  Read the PNG it writes, then the element list (centres in real pixels).
-- Tap: `adb shell input tap X Y` - Swipe/scroll: `adb shell input swipe X1 Y1 X2 Y2 400`
-- Back: `adb shell input keyevent KEYCODE_BACK` - Type: `python3 scripts/android/type.py "text"`
-iOS
-- See the screen: `python3 scripts/ios/screen.py results/<persona> <NN>` (positions in points).
-- `bash scripts/ios/gesture.sh tap X Y | scroll down | back | dismiss-sheet | enter | relaunch`
-- Type: `python3 scripts/ios/type.py "text"` (tap the field first). It pastes: if iOS asks to
-  paste from "CoreSimulatorBridge", tap Allow Paste. That alert comes from the tool, not the app.
-Web (the site in the phone's browser)
-- See the screen: `python3 scripts/web/screen.py results/<persona> <NN>` (positions in CSS pixels).
-  It also prints the address, how far the page is scrolled and what went wrong since the last one.
+## Este é o site de PRODUÇÃO: limites
+Há pessoas reais usando o site. Se um passo pedir algo desta lista, pare antes de
+confirmar e siga para outra área.
+- Não crie conta, não use "Continuar com Google" e não envie "Esqueci a senha".
+- Entre só com a conta de teste de `test_account.md`. Se houver mais de uma, use a
+  da sua persona. Nunca escreva o e-mail ou a senha nos relatórios.
+- Todo item que você criar começa com `QA <persona>`. Edite e apague SOMENTE itens
+  com esse prefixo, criados por você nesta execução.
+- Salas: pode olhar. Não crie sala, não entre em nenhuma e não mande mensagens.
+- "Reportar erro": pode abrir e fechar. Não envie: chega à equipe de verdade.
+- Planos, recarga e "Indicar e ganhar": só leitura. Não faça upgrade nem compra.
+- Não altere senha, foto nem dados pessoais da conta. Não conecte Spotify nem WhatsApp.
+- Se aparecer "Painel admin", não abra. Anote que a conta de teste tem acesso demais.
+- Recursos de IA (gerar flashcards, simulados, trabalhos): não use. O servidor de IA
+  está bloqueado no teste, então uma falha da IA NÃO é um bug do site.
+
+## Ferramentas (só estas)
+- Ver a tela: `python3 scripts/web/screen.py results/<persona> <NN>` (NN = 01, 02...).
+  Leia o PNG gerado e depois a lista de elementos (posições em pixels CSS). O comando
+  também mostra o endereço, a rolagem e os erros desde a última captura.
 - `bash scripts/web/gesture.sh tap X Y | scroll down|up | swipe X1 Y1 X2 Y2 | long-press X Y | back | enter | reload`
-- A drop-down list draws no picker here: the screen lists its `options`, pick one with
-  `bash scripts/web/gesture.sh choose X Y "option"`.
-- Type: `python3 scripts/web/type.py "text"` (tap the field first).
-- A link to a blocked host is not loaded: the screen says where it would have gone. A link that
-  opens a new tab brings it to the front; `back` closes it.
+- Lista suspensa: a tela mostra as `options`. Escolha com
+  `bash scripts/web/gesture.sh choose X Y "opção"`.
+- Digitar: `python3 scripts/web/type.py "texto"` (toque no campo antes).
+- Um link para um host bloqueado não carrega: a tela diz para onde ele iria. Um link
+  que abre outra aba traz essa aba para a frente; `back` a fecha.
 
-## Rules
-- Take a screenshot after EVERY action and look at it before the next one. Number them in order.
-- Never clear app data or reinstall. Never use a real e-mail: use the test address pattern
-  given in your persona (`email`), or `success+<persona>@simulator.amazonses.com`.
-- A blocked step is a finding, not the end of the test. Write it down, then try what a
-  real user would: change ONE thing at a time (another e-mail such as `<persona>@example.com`,
-  all lower case, a longer password, scroll, go back, another button) until you get through.
-- Before you report that a setting does nothing, leave the screen it changes (back to the
-  main screen), open that screen again and look. Many apps read settings only when a screen opens.
-- Budget: about 30 actions, then write the report. Use it: stop earlier only if the app
-  crashes twice, or after 4 different attempts on the same blocked step.
-- Write everything under `results/<persona>/`. Nothing else.
+## Regras
+- Faça uma captura depois de CADA ação e olhe para ela antes da próxima. Numere em ordem.
+- Não limpe os dados do site.
+- Um passo bloqueado é um achado, não o fim do teste. Anote e tente o que uma pessoa
+  real tentaria, mudando UMA coisa por vez, sempre dentro dos limites acima.
+- Antes de relatar que algo não foi salvo, saia da tela, volte e olhe de novo.
+- Limite: cerca de 40 ações, depois escreva o relatório. Pare antes só se o site travar
+  duas vezes ou após 4 tentativas diferentes no mesmo passo.
+- Escreva tudo em `results/<persona>/`. Nada além disso.
 
-## What to check (adapt to your app)
-1. First launch and onboarding until the main screen.
-2. The persona's goal (personas.json, `goal`).
-3. Layout on THIS device: cut text, buttons hidden by the keyboard, notch or home bar,
-   large text sizes, dark mode contrast.
-4. Error and empty states: no network answer, empty lists, wrong input.
-5. Accessibility: when `screen.py` ends with an `accessibility check` line (controls with no
-   name, touch targets under 48 dp / 44 pt), look at those controls on the screenshot. Report
-   each kind once, with the screens where you saw it: minor, unless it stops a task.
+## O que verificar
+1. Tela de entrada, antes do login: textos, abas "Entrar" e "Criar conta" (só olhar),
+   e UMA tentativa de login com `<persona>@example.com` e uma senha inventada. A
+   mensagem de erro é clara e está em português? A barra inferior aparece por trás do
+   login: tocar nela faz algo?
+2. Login com a conta de teste. Sem `test_account.md`, ou se o login falhar duas vezes,
+   pare aqui, teste a entrada e as páginas legais, e diga no relatório que as áreas
+   internas não foram testadas. Se surgir "Falta só um passo", relate se está claro,
+   preencha com dados fictícios só se `test_account.md` os trouxer; senão, pare aí.
+3. O objetivo da sua persona (`goal` em personas.json).
+4. Layout NESTE aparelho: texto cortado, rolagem lateral, botões escondidos pela barra
+   inferior, pelo botão de música, pelo "Reportar erro" ou pelo teclado; janelas que não
+   cabem na tela; contraste nos temas claro e escuro.
+5. Estados vazios e erros: listas sem itens, campo obrigatório vazio, entrada inválida.
+   Qualquer faixa vermelha "Erro: ..." é um achado: copie o texto.
+6. Datas, horas e números no formato brasileiro; textos sem acento ou em inglês.
+7. Acessibilidade: quando `screen.py` terminar com uma linha `accessibility check`,
+   confira esses controles na captura. Relate cada tipo uma vez, como minor, a menos que
+   impeça uma tarefa.
 
-## Final report
-Write both files with the Write tool (writing through the shell is blocked).
+## Relatório final
+Escreva os dois arquivos com a ferramenta Write (escrever pelo shell é bloqueado).
 1. `results/<persona>/report.md`
-   - 5-line summary with the device.
-   - Issues, most severe first. For each: screenshot number(s), steps to reproduce,
-     actual result, expected result, severity (blocker / major / minor / cosmetic).
-   - Device-specific layout problems (same format, shorter).
-   - The persona's opinion in their own words: would they keep the app? score /10.
-2. `results/<persona>/findings.json`:
-   `{"score": 7, "issues": [{"title": "...", "severity": "major", "screen": "Sign-up", "screens": ["05", "06"]}]}`
+   - Resumo de 5 linhas, com o aparelho e as áreas que ficaram sem teste.
+   - Problemas, do mais grave ao menos grave. Para cada um: número das capturas, passos
+     para reproduzir, resultado obtido, resultado esperado e gravidade
+     (blocker / major / minor / cosmetic, em inglês).
+   - Problemas de layout deste aparelho (mesmo formato, mais curto).
+   - Itens `QA <persona>` que ficaram na conta.
+   - A opinião da persona, nas palavras dela: continuaria usando? Nota de 0 a 10.
+2. `results/<persona>/findings.json` (chaves e gravidade em inglês, títulos em português):
+   `{"score": 7, "issues": [{"title": "...", "severity": "major", "screen": "Login", "screens": ["05", "06"]}]}`

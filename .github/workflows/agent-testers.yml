@@ -10,16 +10,16 @@ on:
     inputs:
       android_personas:
         description: Android personas from personas.json (comma-separated, all = every Android persona, none = skip Android)
-        default: "anna,malik"
+        default: "none"
       ios_personas:
         description: iOS personas from personas.json (comma-separated, all = every iOS persona, none = skip iOS)
-        default: "clara,jonas"
+        default: "none"
       web_personas:
         description: Web personas from personas.json, a phone's browser on web_url (comma-separated, all = every web persona, none = skip the web)
-        default: "none"
+        default: "bia,rafael"
       web_url:
         description: "Address of the site or web app for the web personas (https://...)"
-        default: ""
+        default: "https://estudos.emprestepague.com.br"
       app_dir:
         description: App folder (where package.json is)
         default: demo-app
@@ -64,7 +64,7 @@ on:
         default: ""
       block_hosts:
         description: Hosts the app must not reach during tests (analytics, ads), space-separated
-        default: "app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com"
+        default: "app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com n8n.emprestepague.com.br"
       record_video:
         description: Record each phone's screen (encrypted with the results)
         type: boolean
@@ -593,11 +593,20 @@ jobs:
       # The browser also blocks these hosts itself (scripts/web/browser.py), but its routes miss the
       # target of a redirect: /etc/hosts and the firewall close that gap, like on the other runners.
       - name: Block analytics and ad hosts
-        env: { HOSTS: "${{ inputs.block_hosts }}" }
+        env:
+          HOSTS: "${{ inputs.block_hosts }}"
+          WEB_URL: ${{ inputs.web_url }}
         run: |
+          # A blocked host can share its addresses with the site (same Cloudflare zone): rejecting
+          # them would cut the site off. Those are blocked by name only (/etc/hosts and the browser).
+          site=$(python3 -c 'import os; from urllib.parse import urlsplit; print(urlsplit(os.environ["WEB_URL"]).hostname or "")')
+          site_ips=" $(dig +short A "$site" @8.8.8.8 | tr '\n' ' ') "
           for h in $HOSTS; do
             printf '0.0.0.0 %s\n:: %s\n' "$h" "$h" | sudo tee -a /etc/hosts >/dev/null
-            for ip in $(dig +short A "$h" @8.8.8.8 | grep -E '^[0-9.]+$'); do sudo iptables -I OUTPUT -d "$ip" -j REJECT; done
+            for ip in $(dig +short A "$h" @8.8.8.8 | grep -E '^[0-9.]+$'); do
+              case "$site_ips" in *" $ip "*) continue ;; esac
+              sudo iptables -I OUTPUT -d "$ip" -j REJECT
+            done
           done
 
       - name: Bug report to reproduce

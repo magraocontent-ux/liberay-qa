@@ -214,5 +214,23 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "bia",
+    "platform": "web",
+    "profile": "Estudante de enfermagem, 20 anos, usa um iPhone pequeno no ônibus, com pressa, nunca viu o site antes.",
+    "goal": "Organizar a semana: criar uma matéria, marcar um horário no cronograma e um evento no calendário, iniciar, pausar e salvar uma sessão curta no cronômetro e conferir se ela aparece nas estatísticas.",
+    "locale": "pt-BR",
+    "geo": [-9.6498, -35.7089],
+    "device": {"name": "iPhone SE, Safari (WebKit)", "emulate": "iPhone SE", "theme": "light"}
+  },
+  {
+    "id": "rafael",
+    "platform": "web",
+    "profile": "Concurseiro, 34 anos, detalhista, estuda à noite no Android com tema escuro, desconfia de números errados e testa entradas estranhas.",
+    "goal": "Preparar uma prova: criar uma matéria, um baralho com 3 flashcards feitos à mão e estudá-los, criar uma revisão e lançar notas (vírgula, zero, valor acima do máximo, texto muito longo, emoji), conferindo cada conta e se tudo continua lá após recarregar.",
+    "locale": "pt-BR",
+    "geo": [-23.5505, -46.6333],
+    "device": {"name": "Pixel 7, Chrome (Chromium)", "emulate": "Pixel 7", "theme": "dark"}
   }
 ]
