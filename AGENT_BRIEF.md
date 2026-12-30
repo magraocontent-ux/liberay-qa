@@ -21,8 +21,8 @@ confirmar e siga para outra área.
 - Não altere senha, foto nem dados pessoais da conta. Não conecte Spotify nem WhatsApp.
 - Se aparecer "Painel admin", não abra. Anote que a conta de teste tem acesso demais.
 - Recursos de IA: PODE e DEVE usar (flashcards, simulados, seminário, trabalho escrito
-  e a Naty). Cada geração custa dinheiro real: faça no máximo UMA geração de cada
-  tipo, curta (seminário de 5 slides, trabalho de 2 seções, 5 flashcards, simulado
+  e a Naty). Cada geração custa dinheiro real: faça UMA geração de cada
+  tipo (o seminário, DUAS, como pede a lista obrigatória), curta (seminário de 5 slides, trabalho de 2 seções, 5 flashcards, simulado
   no menor tamanho). Se a IA falhar ou demorar mais de 3 minutos, anote o texto exato
   da mensagem e quanto tempo levou: agora isso É um bug do site.
 - Estudantes e chat entre alunos: pode olhar o perfil e as telas, mas não envie
@@ -94,7 +94,7 @@ minutos é sinal de que você pulou itens: volte e faça. Espere de verdade o qu
 8. Naty: 6+ mensagens (dúvida de estudo, pedir "crie um trabalho sobre X", pergunta fora
    do assunto, mensagem longa, emoji); conferir o que ela cria e se erra.
 9. Em CADA geração de IA, anote o tempo gasto e qualquer mensagem de erro, textual.
-10. Recarregar a página no meio de cada geração e depois: o resultado foi guardado?
+10. Recarregar a página DEPOIS de cada geração terminar (não no meio) e conferir se o resultado foi guardado. Não gere de novo só para testar isso.
 
 ## O que verificar
 1. Tela de entrada, antes do login: textos, abas "Entrar" e "Criar conta" (só olhar),
