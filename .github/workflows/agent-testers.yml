@@ -19,7 +19,7 @@ on:
         default: "bia,rafael"
       web_url:
         description: "Address of the site or web app for the web personas (https://...)"
-        default: "https://estudos.emprestepague.com.br"
+        default: "https://app.liberay.com.br"
       app_dir:
         description: App folder (where package.json is)
         default: demo-app
@@ -64,7 +64,7 @@ on:
         default: ""
       block_hosts:
         description: Hosts the app must not reach during tests (analytics, ads), space-separated
-        default: "app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com n8n.emprestepague.com.br"
+        default: "app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com ia.liberay.com.br"
       record_video:
         description: Record each phone's screen (encrypted with the results)
         type: boolean
@@ -597,7 +597,7 @@ jobs:
           HOSTS: "${{ inputs.block_hosts }}"
           WEB_URL: ${{ inputs.web_url }}
         run: |
-          # A blocked host can share its addresses with the site (same Cloudflare zone): rejecting
+          # A blocked host can share its addresses with the site (same server or CDN): rejecting
           # them would cut the site off. Those are blocked by name only (/etc/hosts and the browser).
           site=$(python3 -c 'import os; from urllib.parse import urlsplit; print(urlsplit(os.environ["WEB_URL"]).hostname or "")')
           site_ips=" $(dig +short A "$site" @8.8.8.8 | tr '\n' ' ') "
