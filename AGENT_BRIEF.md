@@ -55,6 +55,47 @@ confirmar e siga para outra área.
   mudança de tema e recarregar a página no meio de cada tarefa.
 - Escreva tudo em `results/<persona>/`. Nada além disso.
 
+## LISTA OBRIGATÓRIA (não escreva o relatório final antes de cumprir cada item)
+Mantenha `results/<persona>/checklist.md` com uma linha por item: `[x]` feito, `[!]`
+impossível (diga por quê, com a captura). Atualize a cada item. O relatório final só vale
+se TODOS os itens do seu bloco estiverem `[x]` ou `[!]` com motivo. Terminar em poucos
+minutos é sinal de que você pulou itens: volte e faça. Espere de verdade o que for lento
+(cronômetro correndo, IA gerando: aguarde até 3 minutos olhando a tela de 20 em 20 s).
+
+### Bloco BIA (organização, cronômetro, hábitos, social)
+1. Matérias: criar 2 matérias, editar o nome de uma, mudar a cor, apagar a segunda.
+2. Cronograma: 3 horários em dias diferentes; um com nome longo; abrir e editar um.
+3. Calendário: 2 eventos (hoje e outro dia), trocar entre mês/semana/dia, abrir o dia.
+4. Cronômetro, sessão 1: iniciar com assunto, deixar correr 70 s, pausar, retomar, salvar
+   com resumo; conferir o assunto no histórico depois de recarregar a página.
+5. Cronômetro, sessão 2: iniciar, recarregar a página no meio, ver se continua; salvar.
+6. Cronômetro: tentar começar sem assunto; tentar salvar sessão curtíssima; Pomodoro:
+   abrir "Configurar" e mudar os tempos.
+7. Estatísticas: conferir totais, por matéria e últimos 7 dias contra o que você fez.
+8. Hábitos: criar 2, marcar um, desmarcar, apagar um.
+9. Temas: claro, escuro e o amarelado; navegar em 4 telas em cada um procurando texto
+   ilegível; ligar a opção de menu superior/lateral se existir.
+10. Perfil, Estudantes, Lofi (abrir o player, sem conectar Spotify) e Planos (leitura).
+11. Em CADA tela do menu: rolar até o fim, abrir uma janela e fechar, voltar atrás.
+
+### Bloco RAFAEL (estudo, notas, IA)
+1. Matéria, baralho com 3 flashcards à mão, estudar com Acertei/Errei até zerar.
+2. Revisão: criar conteúdo e conferir as 5 datas; marcar uma como feita.
+3. Notas: vírgula (7,5), zero, acima de 10, texto longo, emoji; abrir "Detalhes"; conferir
+   média e "Para passar"; recarregar e rever.
+4. Flashcards por IA: tema livre, 5 cartões; ler os cartões e dizer se têm erro de conteúdo.
+5. Simulado por IA: menor tamanho; responder certo, errado e a dissertativa; ver a correção.
+6. Trabalho escrito por IA: ABNT, 2 seções, com instruções suas; abrir a prévia; editar um
+   parágrafo; testar exportar PDF; conferir se há seção vazia ou referência inventada.
+7. Seminário por IA, DUAS vezes: (a) 5 slides, deixando as imagens automáticas gerarem
+   (aguarde); (b) outro, depois remover/trocar uma imagem, gerar uma imagem manual e
+   também um slide sem imagem. Conferir fala de cada slide, arrastar elementos, "+" entre
+   slides, apagar um slide, baixar o PDF das falas e o PDF do seminário.
+8. Naty: 6+ mensagens (dúvida de estudo, pedir "crie um trabalho sobre X", pergunta fora
+   do assunto, mensagem longa, emoji); conferir o que ela cria e se erra.
+9. Em CADA geração de IA, anote o tempo gasto e qualquer mensagem de erro, textual.
+10. Recarregar a página no meio de cada geração e depois: o resultado foi guardado?
+
 ## O que verificar
 1. Tela de entrada, antes do login: textos, abas "Entrar" e "Criar conta" (só olhar),
    e UMA tentativa de login com `<persona>@example.com` e uma senha inventada. A
