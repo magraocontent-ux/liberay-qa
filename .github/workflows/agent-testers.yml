@@ -64,7 +64,7 @@ on:
         default: ""
       block_hosts:
         description: Hosts the app must not reach during tests (analytics, ads), space-separated
-        default: "app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com ia.liberay.com.br"
+        default: "app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com"
       record_video:
         description: Record each phone's screen (encrypted with the results)
         type: boolean

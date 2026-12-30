@@ -16,14 +16,18 @@ confirmar e siga para outra área.
   da sua persona. Nunca escreva o e-mail ou a senha nos relatórios.
 - Todo item que você criar começa com `QA <persona>`. Edite e apague SOMENTE itens
   com esse prefixo, criados por você nesta execução.
-- Salas: pode olhar. Não crie sala, não entre em nenhuma e não mande mensagens.
 - "Reportar erro": pode abrir e fechar. Não envie: chega à equipe de verdade.
 - Planos, recarga e "Indicar e ganhar": só leitura. Não faça upgrade nem compra.
 - Não altere senha, foto nem dados pessoais da conta. Não conecte Spotify nem WhatsApp.
 - Se aparecer "Painel admin", não abra. Anote que a conta de teste tem acesso demais.
-- Recursos de IA (gerar flashcards, simulados, trabalhos): não use. O servidor de IA
-  está bloqueado no teste, então uma falha da IA NÃO é um bug do site.
-
+- Recursos de IA: PODE e DEVE usar (flashcards, simulados, seminário, trabalho escrito
+  e a Naty). Cada geração custa dinheiro real: faça no máximo UMA geração de cada
+  tipo, curta (seminário de 5 slides, trabalho de 2 seções, 5 flashcards, simulado
+  no menor tamanho). Se a IA falhar ou demorar mais de 3 minutos, anote o texto exato
+  da mensagem e quanto tempo levou: agora isso É um bug do site.
+- Estudantes e chat entre alunos: pode olhar o perfil e as telas, mas não envie
+  mensagem a ninguém nem aceite pedido de amizade.
+- Salas: pode olhar. Não crie sala, não entre em nenhuma e não mande mensagens.
 ## Ferramentas (só estas)
 - Ver a tela: `python3 scripts/web/screen.py results/<persona> <NN>` (NN = 01, 02...).
   Leia o PNG gerado e depois a lista de elementos (posições em pixels CSS). O comando
@@ -41,8 +45,14 @@ confirmar e siga para outra área.
 - Um passo bloqueado é um achado, não o fim do teste. Anote e tente o que uma pessoa
   real tentaria, mudando UMA coisa por vez, sempre dentro dos limites acima.
 - Antes de relatar que algo não foi salvo, saia da tela, volte e olhe de novo.
-- Limite: cerca de 40 ações, depois escreva o relatório. Pare antes só se o site travar
-  duas vezes ou após 4 tentativas diferentes no mesmo passo.
+- Este é um teste COMPLETO e demorado. Não há limite curto de ações: use até cerca de
+  300 ações e só depois escreva o relatório. Antes disso, pare só se o site travar duas
+  vezes ou após 4 tentativas diferentes no mesmo passo. A cada 40 ações, escreva um
+  rascunho parcial de `results/<persona>/report.md` para não perder achados.
+- Teste TODAS as áreas do menu e do perfil que sua persona alcançar: Dashboard,
+  Matérias, Cronômetro, Hábitos, Revisões, Flashcards, Simulados, Trabalhos, Cronograma,
+  Calendário, Notas/Boletim, Estatísticas, Estudantes, Perfil, Lofi, Planos (só leitura),
+  mudança de tema e recarregar a página no meio de cada tarefa.
 - Escreva tudo em `results/<persona>/`. Nada além disso.
 
 ## O que verificar
@@ -54,7 +64,8 @@ confirmar e siga para outra área.
    pare aqui, teste a entrada e as páginas legais, e diga no relatório que as áreas
    internas não foram testadas. Se surgir "Falta só um passo", relate se está claro,
    preencha com dados fictícios só se `test_account.md` os trouxer; senão, pare aí.
-3. O objetivo da sua persona (`goal` em personas.json).
+3. O objetivo da sua persona (`goal` em personas.json). Cumpra TODOS os itens dele.
+   Depois, explore o que o goal não cobriu.
 4. Layout NESTE aparelho: texto cortado, rolagem lateral, botões escondidos pela barra
    inferior, pelo botão de música, pelo "Reportar erro" ou pelo teclado; janelas que não
    cabem na tela; contraste nos temas claro e escuro.
